@@ -45,7 +45,7 @@ header_files = [
     'Python.h',
     'stdbool.h',
 ]
-if has_buffer_fields:
+if has_buffer_fields or (include_stdint_h and 'stdint.h' not in include_directives):
     header_files.append('stdint.h')
 header_files += [
     'numpy/ndarrayobject.h',
